@@ -4,27 +4,17 @@ app.py
 Startup code of the application.
 """
 
-from sudoku import *
+import sys
+
+from PySide6.QtWidgets import QApplication
+
+from ui.main_window import MainWindow
 
 
 def run() -> None:
-    gen = SudokuGenerator()
-    gen.generate_board()
+    app = QApplication(sys.argv)
 
-    board = gen.board
-    print("\n+-------+-------+-------+")
+    window = MainWindow()
+    window.show()
 
-    for r in range(9):
-        row = "| "
-
-        for c in range(9):
-            value = board[r][c]
-            row += f"{value if value != 0 else '.'} "
-
-            if (c + 1) % 3 == 0:
-                row += "| "
-
-        print(row)
-
-        if (r + 1) % 3 == 0:
-            print("+-------+-------+-------+")
+    sys.exit(app.exec())
